@@ -237,7 +237,7 @@ nav{display:none}
   <div class="modal-box checkout-box"><button class="modal-close" onclick="closeModal('loginModal')">×</button>
     <h2>👋 Welcome Back!</h2><p>Login to track your orders. No password needed.</p>
     <label>Your Name *</label><input id="loginName" placeholder="e.g. Nakato Grace">
-    <label>Phone Number *</label><input id="loginPhone" placeholder="e.g. 0706927244">
+    <label>Phone Number *</label><input id="loginPhone" placeholder="e.g. 070690900">
     <button class="wa-btn" style="background:rgb(43,26,14);margin-top:16px" onclick="doLogin()">Login / Create Account →</button>
     <div id="loggedInBox" style="display:none;margin-top:14px;text-align:center"><p id="loggedInText"></p><button onclick="doLogout()" style="background:rgb(255,225,225);color:rgb(204,0,0);border:none;padding:9px 16px;border-radius:20px;font-weight:700;margin-top:8px">Logout</button></div>
   </div>
@@ -314,7 +314,7 @@ nav{display:none}
     <div id="adminTabOrders" style="display:none"><div id="adminOrdersList"></div></div>
     <div id="adminTabSettings" style="display:none">
       <label>Shop Name</label><input id="sShopName" value="Daily Used Products">
-      <label>WhatsApp Number (256...)</label><input id="sWhatsApp" value="2567194806446">
+      <label>WhatsApp Number (256...)</label><input id="sWhatsApp" value="256706927244">
       <label>MTN MoMo Number (for payments)</label><input id="sMomo" value="0700123456">
       <label>MoMo Name</label><input id="sMomoName" value="Daily Used Products">
       <label>Free Delivery Above (UGX)</label><input type="number" id="sFreeDelivery" value="100000">
@@ -328,7 +328,7 @@ nav{display:none}
 
 <script>
 const ADMIN_PASSWORD = "admin123";
-let settings = JSON.parse(localStorage.getItem('dup_settings') || JSON.stringify({shopName:"Daily Used Products", whatsapp:"2567194806446", momo:"0700123456", momoName:"Daily Used Products", freeDelivery:100000, deliveryFee:5000}));
+let settings = JSON.parse(localStorage.getItem('dup_settings') || JSON.stringify({shopName:"Daily Used Products", whatsapp:"256706927244", momo:"0700123456", momoName:"Daily Used Products", freeDelivery:100000, deliveryFee:5000}));
 let defaultProducts = [
   {id:1, name:"Stainless Steel Water Bottle (1L)", cat:"kitchen", price:45000, old:65000, rating:"★★★★★", reviews:"2.4K", img:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600&q=80", desc:"Keeps water cold for 24 hours and hot for 12 hours. Leak-proof, BPA-free."},
   {id:2, name:"Leak-Proof Lunch Box", cat:"kitchen", price:35000, old:55000, rating:"★★★★★", reviews:"1.9K", img:"https://images.unsplash.com/photo-1603199506016-b9a594b593c0?w=600&q=80", desc:"4-compartment lunch box with airtight seal. Food-grade, microwave safe."},
