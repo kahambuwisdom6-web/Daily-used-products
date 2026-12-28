@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Used Products - Uganda</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:rgb(255,246,236);color:rgb(43,29,18);line-height:1.5}
+a{text-decoration:none;color:inherit} img{max-width:100%;display:block} button{cursor:pointer;font-family:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:'Playfair Display',serif}
+.top-ad{background:rgb(43,26,14);color:rgb(255,255,255);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px;flex-wrap:wrap}
+.top-ad-left{display:flex;align-items:center;gap:12px}
+.top-ad-left b{font-size:18px;line-height:1.1;display:block}
+.top-ad-left b span{color:rgb(247,200,115)}
+.top-ad-center{font-size:14px;text-align:center}
+.top-ad-center b{display:block;font-size:15px}
+.top-ad-center span{font-size:12px;opacity:.8}
+.btn-gold{background:rgb(247,200,115);color:rgb(43,26,14);padding:10px 22px;border-radius:30px;font-weight:700;font-size:14px;border:none}
+header{background:rgb(255,255,255);position:sticky;top:0;z-index:100;border-bottom:1px solid rgb(238,238,238)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px}
+.logo-icon{font-size:32px}
+.logo b{font-family:'Playfair Display',serif;font-size:21px;line-height:.95;display:block}
+.logo b span{display:block;font-size:18px}
+.logo small{font-size:9px;letter-spacing:2px;color:rgb(136,136,136)}
+.search-box{display:flex;flex:1;max-width:380px;background:rgb(246,240,229);border-radius:30px;overflow:hidden;border:1px solid rgb(238,238,238)}
+.search-box input{flex:1;border:none;outline:none;padding:10px 14px;background:transparent}
+.search-box button{background:rgb(43,26,14);color:rgb(255,255,255);border:none;padding:0 16px}
+nav{display:flex;gap:18px;font-size:14px;font-weight:500}
+nav a.active{border-bottom:2px solid rgb(43,26,14);font-weight:700}
+.header-icons{display:flex;gap:14px;font-size:20px;align-items:center}
+.user-chip{display:flex;align-items:center;gap:6px;background:rgb(255,246,236);border:1px solid rgb(240,226,204);padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer}
+.cart{position:relative;cursor:pointer}
+.cart-count{position:absolute;top:-8px;right:-10px;background:rgb(230,126,34);color:rgb(255,255,255);font-size:10px;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
+.hero{background:radial-gradient(circle at 55% 30%, rgb(107,74,47), rgb(43,26,14) 70%);color:rgb(255,255,255);overflow:hidden}
+.hero-inner{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;min-height:440px;gap:20px;padding:30px 0 50px}
+.hero small{letter-spacing:3px;font-size:11px;font-weight:700;color:rgb(247,200,115)}
+.hero h1{font-size:56px;line-height:.95;margin:10px 0}
+.hero h1 i{color:rgb(247,200,115)}
+.hero p{font-size:15px;opacity:.9;max-width:420px}
+.hero-btns{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.btn-pill{padding:11px 20px;border-radius:30px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;border:none}
+.btn-gold2{background:rgb(247,200,115);color:rgb(43,26,14)}
+.btn-outline{border:1px solid rgba(255,255,255,.4);color:rgb(255,255,255);background:transparent}
+.hero-img{width:100%;height:380px;object-fit:cover;border-radius:16px}
+.trust-bar{background:rgb(90,61,36);color:rgb(255,255,255);display:flex;justify-content:space-between;gap:10px;padding:14px 20px;border-radius:30px;margin:-24px 18px 0;position:relative;z-index:2;flex-wrap:wrap;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.trust-item{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.trust-item i{font-size:26px}
+section{padding:28px 0 8px}
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.sec-head h2{font-size:26px}
+.filter-btns{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btns button{padding:7px 14px;border-radius:20px;border:1px solid rgb(229,213,184);background:rgb(255,255,255);font-size:13px;font-weight:600}
+.filter-btns button.active{background:rgb(43,26,14);color:rgb(255,255,255)}
+.cats{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
+.cat{background:rgb(255,255,255);border:1px solid rgb(240,226,204);border-radius:14px;padding:10px;text-align:center;cursor:pointer}
+.cat.active{border:2px solid rgb(43,26,14)}
+.cat img{height:72px;width:100%;object-fit:cover;border-radius:10px}
+.cat p{font-size:12px;font-weight:600;margin-top:8px}
+.banner{margin:24px 0;background:rgb(43,26,14);color:rgb(255,255,255);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:1.1fr 1.4fr}
+.banner-img{height:170px;object-fit:cover;width:100%}
+.banner-text{padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.banner-text h2{font-size:28px;line-height:1.1}
+.banner-text h2 i{color:rgb(247,200,115)}
+.banner-text p{font-size:13px;opacity:.8;margin-top:6px}
+.check-list{list-style:none;font-size:13px;line-height:1.9}
+.check-list li::before{content:"✓ ";color:rgb(247,200,115);font-weight:800}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.product{background:rgb(255,255,255);border-radius:16px;overflow:hidden;border:1px solid rgb(240,226,204);position:relative;transition:.2s}
+.product:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(0,0,0,.08)}
+.product img{height:180px;width:100%;object-fit:cover;cursor:pointer}
+.heart{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.9);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:2}
+.product-body{padding:12px}
+.product-body h3{font-size:14px;font-weight:700;line-height:1.3;min-height:38px;cursor:pointer}
+.stars{color:rgb(230,126,34);font-size:12px;margin:4px 0}
+.stars span{color:rgb(136,136,136)}
+.price-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.price{font-weight:800;font-size:16px}
+.old{font-size:12px;color:rgb(153,153,153);text-decoration:line-through}
+.add-btn{margin-left:auto;background:rgb(255,232,194);border:1px solid rgb(247,200,115);width:32px;height:32px;border-radius:50%;font-size:16px}
+.off{position:absolute;left:10px;top:150px;background:rgb(167,90,46);color:rgb(255,255,255);font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px}
+.bottom-bar{background:rgb(43,26,14);color:rgb(255,255,255);display:flex;justify-content:space-between;gap:10px;padding:14px 20px;border-radius:30px;margin:22px 0 30px;flex-wrap:wrap}
+.bottom-bar div{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600}
+.bottom-bar i{font-size:24px;color:rgb(247,200,115)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:200}
+.overlay.show{display:block}
+.cart-drawer{position:fixed;right:0;top:0;width:400px;max-width:92vw;height:100%;background:rgb(255,255,255);z-index:201;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}
+.cart-drawer.open{transform:translateX(0)}
+.cart-head{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgb(238,238,238)}
+.cart-items{flex:1;overflow:auto;padding:14px 18px}
+.cart-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgb(240,226,204)}
+.cart-item img{width:70px;height:70px;object-fit:cover;border-radius:10px}
+.cart-item-info{flex:1}
+.cart-item-info b{font-size:13px;line-height:1.2;display:block}
+.qty-controls{display:flex;align-items:center;gap:8px;margin-top:8px}
+.qty-controls button{width:26px;height:26px;border:1px solid rgb(221,221,221);background:rgb(255,255,255);border-radius:6px}
+.remove{color:rgb(204,0,0);font-size:12px;background:none;border:none}
+.cart-footer{padding:16px 18px;border-top:1px solid rgb(238,238,238)}
+.cart-total{display:flex;justify-content:space-between;font-weight:800;font-size:16px;margin-bottom:12px}
+.wa-btn{width:100%;background:rgb(37,211,102);color:rgb(255,255,255);border:none;padding:13px;border-radius:10px;font-weight:800;font-size:15px}
+.checkout-btn{width:100%;background:rgb(43,26,14);color:rgb(255,255,255);border:none;padding:12px;border-radius:10px;font-weight:700;margin-top:8px}
+.empty{text-align:center;padding:40px 10px;color:rgb(136,136,136)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:300;padding:16px}
+.modal.show{display:flex}
+.modal-box{background:rgb(255,255,255);border-radius:18px;max-width:800px;width:100%;max-height:92vh;overflow:auto;position:relative}
+.modal-close{position:absolute;top:12px;right:14px;background:rgb(255,255,255);border:1px solid rgb(221,221,221);width:32px;height:32px;border-radius:50%;z-index:2}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr}
+.detail-grid img{height:100%;min-height:320px;object-fit:cover;width:100%}
+.detail-info{padding:24px}
+.detail-info h2{font-size:26px;line-height:1.1;margin:8px 0}
+.detail-info p{font-size:14px;color:rgb(85,85,85)}
+.detail-price{font-size:24px;font-weight:800;margin:14px 0}
+.detail-price s{font-size:16px;color:rgb(153,153,153);font-weight:400}
+.detail-qty{display:flex;align-items:center;gap:10px;margin:14px 0}
+.detail-qty button{width:32px;height:32px;border:1px solid rgb(221,221,221);border-radius:8px;background:rgb(255,255,255);font-size:18px}
+.add-big{width:100%;background:rgb(247,200,115);border:none;padding:13px;border-radius:10px;font-weight:800;margin-top:10px}
+.wa-big{width:100%;background:rgb(37,211,102);color:rgb(255,255,255);border:none;padding:13px;border-radius:10px;font-weight:800;margin-top:8px}
+.checkout-box{max-width:520px;padding:26px}
+.checkout-box label{font-size:13px;font-weight:600;display:block;margin:12px 0 5px}
+.checkout-box input,.checkout-box textarea,.checkout-box select{width:100%;padding:11px 12px;border:1px solid rgb(221,221,221);border-radius:8px;outline:none}
+.order-summary{background:rgb(255,246,236);padding:12px;border-radius:10px;font-size:13px;margin-top:14px}
+.pay-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.pay-row button{padding:10px;border:1px solid rgb(221,221,221);background:rgb(255,255,255);border-radius:8px;font-size:13px;font-weight:600}
+.pay-row button.active{background:rgb(43,26,14);color:rgb(255,255,255)}
+.success{text-align:center;padding:30px 10px}
+.success .big{font-size:52px}
+.admin-box{max-width:900px;padding:26px}
+.admin-tabs{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+.admin-tabs button{padding:9px 16px;border-radius:20px;border:1px solid rgb(221,221,221);background:rgb(255,255,255);font-weight:600}
+.admin-tabs button.active{background:rgb(43,26,14);color:rgb(255,255,255)}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.admin-grid .full{grid-column:1/-1}
+.admin-box label{font-size:13px;font-weight:600;display:block;margin:8px 0 4px}
+.admin-box input,.admin-box textarea,.admin-box select{width:100%;padding:11px 12px;border:1px solid rgb(221,221,221);border-radius:8px;outline:none}
+.admin-product{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid rgb(238,238,238);border-radius:10px;margin-bottom:8px}
+.admin-product img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+.admin-product-info{flex:1}
+.admin-product-info b{font-size:13px;display:block}
+.admin-product-info span{font-size:12px;color:rgb(102,102,102)}
+.edit-btn{background:rgb(247,200,115);border:none;padding:7px 12px;border-radius:6px;font-weight:700}
+.del-btn{background:rgb(255,225,225);color:rgb(204,0,0);border:none;padding:7px 12px;border-radius:6px;font-weight:700}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.stat{background:rgb(255,246,236);padding:16px;border-radius:12px;text-align:center}
+.stat b{font-size:24px;display:block}
+.stat span{font-size:12px;color:rgb(102,102,102)}
+.preview-img{width:100%;height:140px;object-fit:cover;border-radius:10px;background:rgb(246,240,229);display:none}
+.order-card{border:1px solid rgb(238,238,238);border-radius:12px;padding:14px;margin-bottom:10px}
+.status{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.status-pending{background:rgb(255,243,205);color:rgb(133,100,4)}
+.status-paid{background:rgb(212,237,218);color:rgb(21,87,36)}
+.momo-box{background:rgb(255,246,236);border:2px dashed rgb(247,200,115);padding:16px;border-radius:12px;text-align:center;margin:14px 0}
+.copy-btn{background:rgb(43,26,14);color:rgb(255,255,255);border:none;padding:8px 16px;border-radius:20px;font-weight:700;margin-top:8px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:rgb(43,26,14);color:rgb(255,255,255);padding:11px 20px;border-radius:30px;font-size:14px;font-weight:600;z-index:400;display:none}
+.toast.show{display:block}
+.admin-float{position:fixed;bottom:20px;right:20px;background:rgb(43,26,14);color:rgb(255,255,255);border:none;padding:12px 18px;border-radius:30px;font-weight:700;z-index:90;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+@media(max-width:900px){
+.hero-inner,.banner,.detail-grid,.admin-grid{grid-template-columns:1fr}
+.hero h1{font-size:40px}
+.hero-img{height:280px}
+.cats{grid-template-columns:repeat(4,1fr)}
+.products{grid-template-columns:repeat(2,1fr)}
+nav{display:none}
+.search-box{order:3;max-width:100%}
+.detail-grid img{min-height:220px}
+.stat-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="top-ad">
+  <div class="top-ad-left"><span style="font-size:28px">💻</span><div><b>Need a Website Like This for<br><span>Daily Used Products?</span></b></div></div>
+  <div class="top-ad-center"><b>Contact Us for</b><span>Website Design</span></div>
+  <a href="https://wa.me/2567194806446?text=Hi, I need a website like Daily Used Products" target="_blank" class="btn-gold">Contact Us →</a>
+</div>
+
+<header>
+  <div class="container header-inner">
+    <div class="logo"><div class="logo-icon">🛍️</div><div><b id="shopNameDisplay">Daily Used<br>Products</b><small>QUALITY • AFFORDABLE • UGANDA</small></div></div>
+    <div class="search-box"><input id="searchInput" placeholder="Search products... e.g. bottle, lamp"><button onclick="searchProducts()">🔍</button></div>
+    <nav><a href="#" class="active">Home</a><a href="#products">Shop</a><a href="#categories">Categories</a><a href="#" onclick="openOrders();return false;">My Orders</a><a href="#" onclick="openAdminLogin();return false;">Admin</a></nav>
+    <div class="header-icons"><span id="userChip" class="user-chip" onclick="openLogin()">👤 Login</span><span>♡</span><span class="cart" onclick="openCart()">🛒<span class="cart-count" id="cartCount">0</span></span></div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="container hero-inner">
+    <div><small>BUY & SAVE ON EVERYDAY ESSENTIALS • KAMPALA, UGANDA</small><h1><span style="font-weight:400">Daily Used</span><br><i>Products</i></h1><p><b>Quality • Affordable • Reliable</b><br>Your one-stop shop for all daily use products at the best prices in Uganda. Delivery in Kampala & countrywide.</p>
+    <div class="hero-btns"><a href="#products" class="btn-pill btn-gold2">Shop Now →</a><button class="btn-pill btn-outline" onclick="alert('How it works: 1. Login 2. Add to cart 3. Pay with MoMo 4. Order on WhatsApp')">▶ Watch How It Works</button></div></div>
+    <img class="hero-img" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1000&q=80">
+  </div>
+</div>
+
+<div class="container"><div class="trust-bar"><div class="trust-item"><i>🚚</i><span>Fast<br>Delivery in Kampala</span></div><div class="trust-item"><i>🛡️</i><span>Quality<br>Products</span></div><div class="trust-item"><i>🏷️</i><span>Best<br>Prices in UGX</span></div><div class="trust-item"><i>↩️</i><span>Easy<br>Returns</span></div><div class="trust-item"><i>🔒</i><span>Secure<br>Payments</span></div></div></div>
+
+<section class="container" id="categories">
+  <div class="sec-head"><h2>Shop by Category</h2><a href="#products">View All →</a></div>
+  <div class="cats">
+    <div class="cat active" onclick="filterCat('all',this)"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=400&q=80"><p>All Products</p></div>
+    <div class="cat" onclick="filterCat('kitchen',this)"><img src="https://images.unsplash.com/photo-1584990347449-a2d4c2c7e1e5?w=400&q=80"><p>Home & Kitchen</p></div>
+    <div class="cat" onclick="filterCat('care',this)"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=400&q=80"><p>Personal Care</p></div>
+    <div class="cat" onclick="filterCat('cleaning',this)"><img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=400&q=80"><p>Cleaning</p></div>
+    <div class="cat" onclick="filterCat('health',this)"><img src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=400&q=80"><p>Health</p></div>
+    <div class="cat" onclick="filterCat('office',this)"><img src="https://images.unsplash.com/photo-1517842645767-c639042777db?w=400&q=80"><p>Stationery</p></div>
+    <div class="cat" onclick="filterCat('electronics',this)"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80"><p>Electronics</p></div>
+    <div class="cat" onclick="filterCat('grocery',this)"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80"><p>Groceries</p></div>
+  </div>
+  <div class="banner"><img class="banner-img" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80"><div class="banner-text"><div><h2>Everyday Essentials<br>for Your <i>Daily Life</i></h2><p>Discover a wide range of daily use products that make life easier, cleaner, and better.</p></div><div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"><ul class="check-list"><li>Trusted Products</li><li>Affordable Prices in UGX</li><li>Wide Variety</li></ul><a href="#products" class="btn-pill btn-gold2">Explore Now →</a></div></div></div>
+  <div class="sec-head" id="products"><h2>Trending Products</h2><div class="filter-btns"><button onclick="sortProducts('low')">Price: Low to High</button><button onclick="sortProducts('high')">Price: High to Low</button><button onclick="filterCat('all',document.querySelector('.cat'))">Show All</button></div></div>
+  <div class="products" id="productGrid"></div>
+  <div class="bottom-bar"><div><i>🌿</i><span>Daily Use Essentials<br>for Home & Life</span></div><div><i>📦</i><span>Wide Product<br>Selection</span></div><div><i>🏅</i><span>Great Deals<br>& Discounts in UGX</span></div><div><i>🎧</i><span>Dedicated<br>Customer Support</span></div></div>
+</section>
+
+<button class="admin-float" onclick="openAdminLogin()">⚙️ Admin Panel</button>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head"><h3>🛒 Your Cart (<span id="cartHeadCount">0</span>)</h3><button onclick="closeCart()" style="border:none;background:none;font-size:22px">×</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter">
+    <div class="cart-total"><span>Subtotal:</span><span id="cartTotal">UGX 0</span></div>
+    <p style="font-size:12px;color:rgb(136,136,136);margin-bottom:10px">🚚 Free delivery in Kampala on orders over UGX 100,000 • Delivery 1-3 days</p>
+    <button class="wa-btn" onclick="orderViaWhatsApp()">💬 Order via WhatsApp</button>
+    <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout →</button>
+    <button onclick="clearCart()" style="width:100%;background:none;border:none;color:rgb(153,153,153);font-size:12px;margin-top:10px">Clear Cart</button>
+  </div>
+</div>
+
+<div class="modal" id="detailModal">
+  <div class="modal-box"><button class="modal-close" onclick="closeModal('detailModal')">×</button><div class="detail-grid"><img id="dImg" src=""><div class="detail-info"><small id="dCat" style="letter-spacing:2px;color:rgb(136,136,136);font-weight:700;font-size:11px"></small><h2 id="dName"></h2><div class="stars" id="dStars"></div><p id="dDesc"></p><div class="detail-price"><span id="dPrice"></span> <s id="dOld"></s> <span id="dOff" style="font-size:13px;background:rgb(167,90,46);color:rgb(255,255,255);padding:3px 8px;border-radius:20px"></span></div><p style="font-size:12px;color:rgb(42,122,42)">✓ In Stock • ✓ Free Return in 7 Days • ✓ Cash on Delivery Available in Kampala</p><div class="detail-qty"><button onclick="changeDetailQty(-1)">-</button><span id="dQty" style="font-weight:700">1</span><button onclick="changeDetailQty(1)">+</button><span style="font-size:13px;color:rgb(102,102,102)">Quantity</span></div><button class="add-big" onclick="addFromDetail()">Add to Cart 🛒</button><button class="wa-big" onclick="buyNowWhatsApp()">Buy Now on WhatsApp 💬</button></div></div></div>
+</div>
+
+<div class="modal" id="loginModal">
+  <div class="modal-box checkout-box"><button class="modal-close" onclick="closeModal('loginModal')">×</button>
+    <h2>👋 Welcome Back!</h2><p>Login to track your orders. No password needed.</p>
+    <label>Your Name *</label><input id="loginName" placeholder="e.g. Nakato Grace">
+    <label>Phone Number *</label><input id="loginPhone" placeholder="e.g. 0706927244">
+    <button class="wa-btn" style="background:rgb(43,26,14);margin-top:16px" onclick="doLogin()">Login / Create Account →</button>
+    <div id="loggedInBox" style="display:none;margin-top:14px;text-align:center"><p id="loggedInText"></p><button onclick="doLogout()" style="background:rgb(255,225,225);color:rgb(204,0,0);border:none;padding:9px 16px;border-radius:20px;font-weight:700;margin-top:8px">Logout</button></div>
+  </div>
+</div>
+
+<div class="modal" id="ordersModal">
+  <div class="modal-box checkout-box" style="max-width:600px"><button class="modal-close" onclick="closeModal('ordersModal')">×</button>
+    <h2>📦 My Orders</h2><p>All your orders are saved here on this phone.</p>
+    <div id="ordersList" style="margin-top:14px"></div>
+    <button style="width:100%;background:none;border:none;color:rgb(153,153,153);font-size:12px;margin-top:10px" onclick="if(confirm('Clear all order history?')){myOrders=[];saveOrders();renderOrders();}">Clear History</button>
+  </div>
+</div>
+
+<div class="modal" id="checkoutModal">
+  <div class="modal-box checkout-box"><button class="modal-close" onclick="closeModal('checkoutModal')">×</button>
+    <div id="checkoutForm">
+      <h2>Checkout</h2><p>Fill your details. Pay with Cash, MTN MoMo or Airtel Money.</p>
+      <label>Full Name *</label><input id="cName" placeholder="e.g. Nakato Grace">
+      <label>Phone Number *</label><input id="cPhone" placeholder="e.g. 0700 800 890">
+      <label>Delivery Area / Address *</label><textarea id="cAddress" rows="2" placeholder="e.g. Kawempe, Kampala"></textarea>
+      <label>Payment Method</label><div class="pay-row"><button type="button" class="pay-btn active" onclick="selectPay(this,'Cash on Delivery')">💵 Cash</button><button type="button" class="pay-btn" onclick="selectPay(this,'MTN MoMo')">📱 MTN MoMo</button><button type="button" class="pay-btn" onclick="selectPay(this,'Airtel Money')">📱 Airtel Money</button></div>
+      <div class="order-summary" id="checkoutSummary"></div>
+      <button class="wa-btn" style="margin-top:14px" onclick="goToPayment()">Continue to Payment →</button>
+    </div>
+    <div id="orderSuccess" class="success" style="display:none"><div class="big">🎉</div><h2>Order Placed!</h2><p>Thank you! Your order details have been sent to WhatsApp.<br>We will call you to confirm.</p><p style="font-weight:700;margin-top:10px" id="successOrderId"></p><button class="btn-pill btn-gold2" style="margin-top:16px;border:none" onclick="closeModal('checkoutModal');clearCart()">Continue Shopping</button></div>
+  </div>
+</div>
+
+<div class="modal" id="momoModal">
+  <div class="modal-box checkout-box"><button class="modal-close" onclick="closeModal('momoModal')">×</button>
+    <h2 id="momoTitle">📱 Pay with MTN MoMo</h2><p>Send the exact total to the number below, then tap "I Have Paid".</p>
+    <div class="momo-box">
+      <span style="font-size:12px;color:rgb(102,102,102)">SEND TO:</span><br>
+      <b id="momoNumber">0706927244</b><br>
+      <span style="font-size:12px;color:rgb(102,102,102)">Name: <b id="momoName">Daily Used Products</b></span><br>
+      <span style="font-size:12px;color:rgb(102,102,102)">Amount to Pay:</span><br>
+      <b id="momoAmount" style="color:rgb(167,90,46)">UGX 0</b><br>
+      <span style="font-size:12px;color:rgb(102,102,102)">Reference: <b id="momoRef">DUP1234</b></span><br>
+      <button class="copy-btn" onclick="copyMomo()">📋 Copy Number</button>
+    </div>
+    <p style="font-size:12px;color:rgb(85,85,85);line-height:1.6">Steps:<br>1. Dial <b>*165#</b> for MTN or <b>*185#</b> for Airtel<br>2. Send Money to the number above<br>3. Use Reference above<br>4. Tap "I Have Paid" below</p>
+    <button class="wa-btn" onclick="confirmPaid()">✅ I Have Paid</button>
+    <button style="width:100%;background:none;border:none;color:rgb(153,153,153);margin-top:10px" onclick="closeModal('momoModal')">Pay Later / Cash on Delivery</button>
+  </div>
+</div>
+
+<div class="modal" id="adminLoginModal">
+  <div class="modal-box checkout-box"><button class="modal-close" onclick="closeModal('adminLoginModal')">×</button>
+    <h2>🔐 Admin Login</h2><p>Default password: <b>admin123</b></p>
+    <label>Password</label><input type="password" id="adminPass" placeholder="Enter admin password">
+    <button class="wa-btn" style="background:rgb(43,26,14);margin-top:16px" onclick="checkAdminLogin()">Login to Admin →</button>
+  </div>
+</div>
+
+<div class="modal" id="adminModal">
+  <div class="modal-box admin-box"><button class="modal-close" onclick="closeModal('adminModal')">×</button>
+    <h2>⚙️ Admin Panel</h2><p style="font-size:13px;color:rgb(102,102,102)">Add, edit or delete products. Changes save automatically.</p>
+    <div class="stat-row"><div class="stat"><b id="statProducts">0</b><span>Total Products</span></div><div class="stat"><b id="statOrders">0</b><span>Total Orders</span></div><div class="stat"><b id="statCart">0</b><span>Items in Cart</span></div></div>
+    <div class="admin-tabs"><button id="tabBtnAdd" class="active" onclick="showAdminTab('add')">➕ Add / Edit</button><button id="tabBtnList" onclick="showAdminTab('list')">📦 Manage Products</button><button id="tabBtnOrders" onclick="showAdminTab('orders')">📦 All Orders</button><button id="tabBtnSettings" onclick="showAdminTab('settings')">⚙️ Settings</button></div>
+    <div id="adminTabAdd">
+      <input type="hidden" id="editId" value="">
+      <div class="admin-grid">
+        <div><label>Product Name *</label><input id="fName" placeholder="e.g. Stainless Steel Bottle 1L"></div>
+        <div><label>Category *</label><select id="fCat"><option value="kitchen">Home & Kitchen</option><option value="care">Personal Care</option><option value="cleaning">Cleaning</option><option value="health">Health</option><option value="office">Stationery</option><option value="electronics">Electronics</option><option value="grocery">Groceries</option></select></div>
+        <div><label>Price in UGX *</label><input type="number" id="fPrice" placeholder="e.g. 45000"></div>
+        <div><label>Old Price in UGX</label><input type="number" id="fOld" placeholder="e.g. 65000"></div>
+        <div class="full"><label>Description</label><textarea id="fDesc" rows="2" placeholder="Write short description..."></textarea></div>
+        <div class="full"><label>Product Image</label><div style="display:flex;gap:8px"><button type="button" class="btn-pill btn-gold2" style="border:none" onclick="document.getElementById('fImageFile').click()">📷 Upload Photo</button><button type="button" class="btn-pill btn-outline" style="color:rgb(51,51,51);border-color:rgb(221,221,221)" onclick="useSampleImage()">Use Sample Image</button></div><input type="file" id="fImageFile" accept="image/*" style="display:none" onchange="handleImageUpload(event)"><input id="fImage" placeholder="Or paste image link: https://..." style="margin-top:8px"><img id="fPreview" class="preview-img" style="margin-top:8px"></div>
+      </div>
+      <button class="wa-btn" style="background:rgb(43,26,14);margin-top:16px" id="saveProductBtn" onclick="saveProduct()">✅ Save Product</button>
+      <button style="width:100%;background:none;border:none;color:rgb(153,153,153);margin-top:8px" onclick="resetProductForm()">Clear Form</button>
+    </div>
+    <div id="adminTabList" style="display:none"><input id="adminSearch" placeholder="Search products..." style="width:100%;padding:11px;border:1px solid rgb(221,221,221);border-radius:8px;margin-bottom:12px" oninput="renderAdminList()"><div id="adminProductList"></div><button style="width:100%;background:rgb(255,225,225);color:rgb(204,0,0);border:none;padding:12px;border-radius:8px;font-weight:700;margin-top:10px" onclick="resetAllProducts()">↩️ Reset to Default Products</button></div>
+    <div id="adminTabOrders" style="display:none"><div id="adminOrdersList"></div></div>
+    <div id="adminTabSettings" style="display:none">
+      <label>Shop Name</label><input id="sShopName" value="Daily Used Products">
+      <label>WhatsApp Number (256...)</label><input id="sWhatsApp" value="2567194806446">
+      <label>MTN MoMo Number (for payments)</label><input id="sMomo" value="0700123456">
+      <label>MoMo Name</label><input id="sMomoName" value="Daily Used Products">
+      <label>Free Delivery Above (UGX)</label><input type="number" id="sFreeDelivery" value="100000">
+      <label>Delivery Fee (UGX)</label><input type="number" id="sDeliveryFee" value="5000">
+      <button class="wa-btn" style="background:rgb(43,26,14);margin-top:16px" onclick="saveSettings()">💾 Save Settings</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Added to cart!</div>
+
+<script>
+const ADMIN_PASSWORD = "admin123";
+let settings = JSON.parse(localStorage.getItem('dup_settings') || JSON.stringify({shopName:"Daily Used Products", whatsapp:"2567194806446", momo:"0700123456", momoName:"Daily Used Products", freeDelivery:100000, deliveryFee:5000}));
+let defaultProducts = [
+  {id:1, name:"Stainless Steel Water Bottle (1L)", cat:"kitchen", price:45000, old:65000, rating:"★★★★★", reviews:"2.4K", img:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600&q=80", desc:"Keeps water cold for 24 hours and hot for 12 hours. Leak-proof, BPA-free."},
+  {id:2, name:"Leak-Proof Lunch Box", cat:"kitchen", price:35000, old:55000, rating:"★★★★★", reviews:"1.9K", img:"https://images.unsplash.com/photo-1603199506016-b9a594b593c0?w=600&q=80", desc:"4-compartment lunch box with airtight seal. Food-grade, microwave safe."},
+  {id:3, name:"LED Desk Lamp (3 Brightness Modes)", cat:"electronics", price:55000, old:95000, rating:"★★★★★", reviews:"3.1K", img:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600&q=80", desc:"Eye-care LED lamp with 3 brightness levels, touch control, USB charging."},
+  {id:4, name:"Compact Mixer Grinder (500W)", cat:"kitchen", price:165000, old:245000, rating:"★★★★☆", reviews:"1.7K", img:"https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=600&q=80", desc:"Powerful 500W motor with 3 steel jars."},
+  {id:5, name:"Daily Face Wash - Gentle & Fresh", cat:"care", price:18000, old:28000, rating:"★★★★★", reviews:"4.2K", img:"https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80", desc:"Gentle daily face wash for all skin types."},
+  {id:6, name:"All-Purpose Cleaning Spray (500ml)", cat:"cleaning", price:15000, old:22000, rating:"★★★★☆", reviews:"1.2K", img:"https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=600&q=80", desc:"Kills 99.9% germs. Works on kitchen, bathroom, tiles."},
+  {id:7, name:"Vitamin C + Immunity Tablets (60)", cat:"health", price:32000, old:55000, rating:"★★★★★", reviews:"980", img:"https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=600&q=80", desc:"Daily immunity support with Vitamin C, Zinc and Vitamin D."},
+  {id:8, name:"Premium Notebook Set (Pack of 3)", cat:"office", price:22000, old:35000, rating:"★★★★★", reviews:"760", img:"https://images.unsplash.com/photo-1517842645767-c639042777db?w=600&q=80", desc:"3 premium notebooks, 200 pages each."},
+];
+let products = JSON.parse(localStorage.getItem('dup_products') || JSON.stringify(defaultProducts));
+let cart = JSON.parse(localStorage.getItem('dup_cart') || '[]');
+let myOrders = JSON.parse(localStorage.getItem('dup_my_orders') || '[]');
+let currentUser = JSON.parse(localStorage.getItem('dup_user') || 'null');
+let currentFilter='all', currentDetailId=null, detailQty=1, selectedPay='Cash on Delivery', pendingOrder=null, pendingTotal=0;
+function saveProducts(){ localStorage.setItem('dup_products', JSON.stringify(products)); }
+function saveCart(){ localStorage.setItem('dup_cart', JSON.stringify(cart)); }
+function saveOrders(){ localStorage.setItem('dup_my_orders', JSON.stringify(myOrders)); }
+function saveSettingsToStorage(){ localStorage.setItem('dup_settings', JSON.stringify(settings)); }
+function formatUGX(n){ return 'UGX ' + n.toLocaleString('en-US'); }
+function catLabel(c){ const m={kitchen:'Home & Kitchen',care:'Personal Care',cleaning:'Cleaning',health:'Health',office:'Stationery',electronics:'Electronics',grocery:'Groceries'}; return m[c]||c; }
+function applySettings(){
+  document.getElementById('shopNameDisplay').innerHTML = settings.shopName.replace(' ','<br>');
+  document.getElementById('sShopName').value=settings.shopName;
+  document.getElementById('sWhatsApp').value=settings.whatsapp;
+  document.getElementById('sMomo').value=settings.momo||'';
+  document.getElementById('sMomoName').value=settings.momoName||'';
+  document.getElementById('sFreeDelivery').value=settings.freeDelivery;
+  document.getElementById('sDeliveryFee').value=settings.deliveryFee;
+  document.title=settings.shopName+' - Uganda';
+  updateUserChip();
+}
+function updateUserChip(){
+  let chip=document.getElementById('userChip');
+  if(currentUser){ chip.textContent='👤 '+currentUser.name.split(' ')[0]; document.getElementById('cName').value=currentUser.name; document.getElementById('cPhone').value=currentUser.phone; }
+  else chip.textContent='👤 Login';
+}
+function openLogin(){
+  if(currentUser){ document.getElementById('loggedInText').innerHTML='Logged in as <b>'+currentUser.name+'</b><br>'+currentUser.phone; document.getElementById('loggedInBox').style.display='block'; }
+  else document.getElementById('loggedInBox').style.display='none';
+  document.getElementById('loginModal').classList.add('show');
+}
+function doLogin(){
+  let n=document.getElementById('loginName').value.trim(), p=document.getElementById('loginPhone').value.trim();
+  if(!n||!p){ alert('Enter name and phone'); return; }
+  currentUser={name:n,phone:p}; localStorage.setItem('dup_user', JSON.stringify(currentUser));
+  updateUserChip(); closeModal('loginModal'); showToast('Welcome, '+n.split(' ')[0]+'! 👋');
+}
+function doLogout(){ currentUser=null; localStorage.removeItem('dup_user'); updateUserChip(); closeModal('loginModal'); showToast('Logged out'); }
+function openOrders(){ renderOrders(); document.getElementById('ordersModal').classList.add('show'); }
+function renderOrders(){
+  let el=document.getElementById('ordersList');
+  if(myOrders.length===0){ el.innerHTML='<p style="text-align:center;color:rgb(136,136,136);padding:20px">No orders yet.<br>Your orders will appear here after checkout.</p>'; return; }
+  el.innerHTML=myOrders.slice().reverse().map(o=>`<div class="order-card"><div style="display:flex;justify-content:space-between"><b>${o.id}</b><span class="status ${o.status==='Paid'?'status-paid':'status-pending'}">${o.status||'Pending'}</span></div><p>${o.date}<br>${o.items}<br>Payment: ${o.payment}</p><b>${formatUGX(o.total)}</b><br><button onclick="reorder('${o.id}')" style="background:rgb(247,200,115);border:none;padding:7px 12px;border-radius:20px;font-weight:700;margin-top:8px">Re-order on WhatsApp</button></div>`).join('');
+}
+function reorder(id){
+  let o=myOrders.find(x=>x.id===id); if(!o) return;
+  let msg=`Hi ${settings.shopName}! I want to RE-ORDER:\n\nOrder: ${o.id}\n${o.items}\nTotal: ${formatUGX(o.total)}\n\nPlease confirm. Thank you!`;
+  window.open(`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+function renderProducts(list=products){
+  let grid=document.getElementById('productGrid');
+  if(list.length===0){ grid.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:30px;color:rgb(136,136,136)">No products found. Go to Admin to add products.</p>'; return; }
+  grid.innerHTML=list.map(p=>{
+    let off=p.old>p.price?Math.round((1-p.price/p.old)*100):0;
+    return `<div class="product"><span class="heart" onclick="toggleHeart(this)">♡</span>${off>0?`<span class="off">${off}% OFF</span>`:''}<img src="${p.img}" onclick="openDetail(${p.id})" onerror="this.src='https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600&q=80'"><div class="product-body"><h3 onclick="openDetail(${p.id})">${p.name}</h3><div class="stars">${p.rating||'★★★★★'} <span>(${p.reviews||'New'})</span></div><div class="price-row"><span class="price">${formatUGX(p.price)}</span>${p.old?`<span class="old">${formatUGX(p.old)}</span>`:''}<button class="add-btn" onclick="addToCart(${p.id},1)">🛒</button></div></div></div>`
+  }).join('');
+}
+function filterCat(cat,el){ currentFilter=cat; document.querySelectorAll('.cat').forEach(c=>c.classList.remove('active')); if(el) el.classList.add('active'); let list=cat==='all'?products:products.filter(p=>p.cat===cat); renderProducts(list); document.getElementById('products').scrollIntoView({behavior:'smooth'}); }
+function searchProducts(){ let q=document.getElementById('searchInput').value.toLowerCase(); let list=products.filter(p=>p.name.toLowerCase().includes(q)||p.cat.includes(q)); if(currentFilter!=='all') list=list.filter(p=>p.cat===currentFilter); renderProducts(list); }
+document.getElementById('searchInput').addEventListener('input', searchProducts);
+function sortProducts(t){ let list=[...products]; if(currentFilter!=='all') list=list.filter(p=>p.cat===currentFilter); if(t==='low') list.sort((a,b)=>a.price-b.price); if(t==='high') list.sort((a,b)=>b.price-a.price); renderProducts(list); }
+function toggleHeart(el){ el.textContent=el.textContent==='♡'?'♥':'♡'; el.style.color=el.textContent==='♥'?'red':'black'; }
+function addToCart(id,qty=1){ let it=cart.find(i=>i.id===id); if(it) it.qty+=qty; else cart.push({id,qty}); saveCart(); renderCart(); showToast('Added to cart! ✅'); }
+function renderCart(){
+  let count=cart.reduce((s,i)=>s+i.qty,0); document.getElementById('cartCount').textContent=count; document.getElementById('cartHeadCount').textContent=count; document.getElementById('statCart').textContent=count;
+  let c=document.getElementById('cartItems');
+  if(cart.length===0){ c.innerHTML='<div class="empty">🛒<br><br>Your cart is empty.<br><button class="btn-pill btn-gold2" style="margin-top:12px;border:none" onclick="closeCart()">Shop Now</button></div>'; document.getElementById('cartFooter').style.display='none'; return; }
+  document.getElementById('cartFooter').style.display='block';
+  c.innerHTML=cart.map(item=>{ let p=products.find(x=>x.id===item.id); if(!p) return ''; return `<div class="cart-item"><img src="${p.img}"><div class="cart-item-info"><b>${p.name}</b><span style="font-weight:700">${formatUGX(p.price)}</span><div class="qty-controls"><button onclick="changeQty(${p.id},-1)">-</button><span>${item.qty}</span><button onclick="changeQty(${p.id},1)">+</button><button class="remove" onclick="removeItem(${p.id})">Remove</button></div></div><b>${formatUGX(p.price*item.qty)}</b></div>` }).join('');
+  let total=cart.reduce((s,i)=>{ let p=products.find(x=>x.id===i.id); return p?s+p.price*i.qty:s },0);
+  document.getElementById('cartTotal').textContent=formatUGX(total);
+}
+function changeQty(id,d){ let it=cart.find(i=>i.id===id); it.qty+=d; if(it.qty<=0) cart=cart.filter(i=>i.id!==id); saveCart(); renderCart(); }
+function removeItem(id){ cart=cart.filter(i=>i.id!==id); saveCart(); renderCart(); }
+function clearCart(){ cart=[]; saveCart(); renderCart(); }
+function openCart(){ renderCart(); document.getElementById('cartDrawer').classList.add('open'); document.getElementById('overlay').classList.add('show'); }
+function closeCart(){ document.getElementById('cartDrawer').classList.remove('open'); document.getElementById('overlay').classList.remove('show'); }
+function openDetail(id){ let p=products.find(x=>x.id===id); currentDetailId=id; detailQty=1; document.getElementById('dImg').src=p.img; document.getElementById('dCat').textContent=catLabel(p.cat).toUpperCase(); document.getElementById('dName').textContent=p.name; document.getElementById('dStars').innerHTML=(p.rating||'★★★★★')+' <span style="color:rgb(136,136,136)">('+(p.reviews||'New')+' reviews)</span>'; document.getElementById('dDesc').textContent=p.desc||'Quality daily used product.'; document.getElementById('dPrice').textContent=formatUGX(p.price); document.getElementById('dOld').textContent=p.old?formatUGX(p.old):''; document.getElementById('dOff').textContent=p.old?Math.round((1-p.price/p.old)*100)+'% OFF':''; document.getElementById('dQty').textContent='1'; document.getElementById('detailModal').classList.add('show'); }
+function changeDetailQty(d){ detailQty=Math.max(1,detailQty+d); document.getElementById('dQty').textContent=detailQty; }
+function addFromDetail(){ addToCart(currentDetailId,detailQty); closeModal('detailModal'); openCart(); }
+function buyNowWhatsApp(){ let p=products.find(x=>x.id===currentDetailId); let msg=`Hi ${settings.shopName}! I want to buy:\n\n• ${p.name} x ${detailQty} - ${formatUGX(p.price*detailQty)}\n\nPlease confirm availability & delivery in Kampala. Thank you!`; window.open(`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(msg)}`,'_blank'); }
+function closeModal(id){ document.getElementById(id).classList.remove('show'); }
+function orderViaWhatsApp(){
+  if(cart.length===0){ alert('Your cart is empty!'); return; }
+  let lines=cart.map(i=>{ let p=products.find(x=>x.id===i.id); return `• ${p.name} x ${i.qty} - ${formatUGX(p.price*i.qty)}` }).join('\n');
+  let total=cart.reduce((s,i)=>{ let p=products.find(x=>x.id===i.id); return s+p.price*i.qty },0);
+  let msg=`Hi ${settings.shopName}! 🛍️\n\nI want to order:\n${lines}\n\nTotal: ${formatUGX(total)}\nDelivery: Kampala\n\nPlease confirm my order. Thank you!`;
+  window.open(`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+function openCheckout(){
+  if(cart.length===0){ alert('Your cart is empty!'); return; }
+  closeCart();
+  let lines=cart.map(i=>{ let p=products.find(x=>x.id===i.id); return `<div style="display:flex;justify-content:space-between"><span>${p.name} x ${i.qty}</span><b>${formatUGX(p.price*i.qty)}</b></div>` }).join('');
+  let total=cart.reduce((s,i)=>{ let p=products.find(x=>x.id===i.id); return s+p.price*i.qty },0);
+  let delivery=total>=settings.freeDelivery?0:settings.deliveryFee;
+  document.getElementById('checkoutSummary').innerHTML=lines+`<hr style="margin:8px 0;border:none;border-top:1px dashed rgb(221,221,221)"><div style="display:flex;justify-content:space-between"><span>Delivery</span><b>${delivery===0?'FREE':formatUGX(delivery)}</b></div><div style="display:flex;justify-content:space-between;font-size:15px;margin-top:6px"><span>Total to Pay</span><b>${formatUGX(total+delivery)}</b></div>`;
+  document.getElementById('checkoutForm').style.display='block'; document.getElementById('orderSuccess').style.display='none';
+  document.getElementById('checkoutModal').classList.add('show');
+}
+function selectPay(el,val){ document.querySelectorAll('.pay-btn').forEach(b=>b.classList.remove('active')); el.classList.add('active'); selectedPay=val; }
+function goToPayment(){
+  let name=document.getElementById('cName').value.trim(), phone=document.getElementById('cPhone').value.trim(), addr=document.getElementById('cAddress').value.trim();
+  if(!name||!phone||!addr){ alert('Please fill Name, Phone and Address'); return; }
+  if(!currentUser){ currentUser={name,phone}; localStorage.setItem('dup_user', JSON.stringify(currentUser)); updateUserChip(); }
+  let total=cart.reduce((s,i)=>{ let p=products.find(x=>x.id===i.id); return s+p.price*i.qty },0);
+  let delivery=total>=settings.freeDelivery?0:settings.deliveryFee;
+  pendingTotal=total+delivery;
+  pendingOrder={name,phone,addr,payment:selectedPay,items:cart.map(i=>{ let p=products.find(x=>x.id===i.id); return `${p.name} x ${i.qty}` }).join(', '), total:pendingTotal, delivery};
+  if(selectedPay==='Cash on Delivery'){ finishOrder('Pending'); return; }
+  let ref='DUP'+Math.floor(1000+Math.random()*9000);
+  pendingOrder.ref=ref;
+  document.getElementById('momoTitle').textContent = selectedPay==='MTN MoMo' ? '📱 Pay with MTN MoMo' : '📱 Pay with Airtel Money';
+  document.getElementById('momoNumber').textContent=settings.momo;
+  document.getElementById('momoName').textContent=settings.momoName;
+  document.getElementById('momoAmount').textContent=formatUGX(pendingTotal);
+  document.getElementById('momoRef').textContent=ref;
+  closeModal('checkoutModal');
+  document.getElementById('momoModal').classList.add('show');
+}
+function copyMomo(){ navigator.clipboard.writeText(settings.momo); showToast('Number copied! 📋'); }
+function confirmPaid(){ finishOrder('Paid'); }
+function finishOrder(status){
+  let orderId='DUP'+Math.floor(1000+Math.random()*9000);
+  let lines=cart.map(i=>{ let p=products.find(x=>x.id===i.id); return `• ${p.name} x ${i.qty} - ${formatUGX(p.price*i.qty)}` }).join('\n');
+  let msg=`🛍️ NEW ORDER - ${orderId}\n\nName: ${pendingOrder.name}\nPhone: ${pendingOrder.phone}\nAddress: ${pendingOrder.addr}\nPayment: ${pendingOrder.payment} - ${status}\n${pendingOrder.ref?'Reference: '+pendingOrder.ref+'\n':''}\nItems:\n${lines}\n\nDelivery: ${pendingOrder.delivery===0?'FREE':formatUGX(pendingOrder.delivery)}\nTotal: ${formatUGX(pendingOrder.total)}\n\nPlease confirm my order. Thank you!`;
+  myOrders.push({id:orderId, date:new Date().toLocaleString(), items:pendingOrder.items, total:pendingOrder.total, payment:pendingOrder.payment+' - '+status, status});
+  saveOrders();
+  window.open(`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(msg)}`,'_blank');
+  closeModal('momoModal');
+  document.getElementById('checkoutForm').style.display='none'; document.getElementById('orderSuccess').style.display='block';
+  document.getElementById('successOrderId').textContent='Order ID: '+orderId+' • Status: '+status;
+  document.getElementById('checkoutModal').classList.add('show');
+  clearCart();
+}
+function openAdminLogin(){ document.getElementById('adminLoginModal').classList.add('show'); }
+function checkAdminLogin(){ if(document.getElementById('adminPass').value===ADMIN_PASSWORD){ closeModal('adminLoginModal'); document.getElementById('adminModal').classList.add('show'); renderAdminList(); renderAdminOrders(); updateStats(); showToast('Welcome Admin! 👋'); } else alert('Wrong password! Default is admin123'); }
+function showAdminTab(tab){
+  ['add','list','orders','settings'].forEach(t=>{ document.getElementById('adminTab'+t.charAt(0).toUpperCase()+t.slice(1)).style.display = tab===t?'block':'none'; });
+  ['Add','List','Orders','Settings'].forEach(b=>{ document.getElementById('tabBtn'+b).classList.toggle('active', tab===b.toLowerCase()); });
+  if(tab==='list') renderAdminList(); if(tab==='orders') renderAdminOrders();
+}
+function updateStats(){ document.getElementById('statProducts').textContent=products.length; document.getElementById('statOrders').textContent=myOrders.length; document.getElementById('statCart').textContent=cart.reduce((s,i)=>s+i.qty,0); }
+function renderAdminOrders(){
+  let el=document.getElementById('adminOrdersList');
+  if(myOrders.length===0){ el.innerHTML='<p style="text-align:center;color:rgb(136,136,136);padding:20px">No orders yet.</p>'; return; }
+  el.innerHTML=myOrders.slice().reverse().map(o=>`<div class="order-card"><div style="display:flex;justify-content:space-between"><b>${o.id}</b><span class="status ${o.status==='Paid'?'status-paid':'status-pending'}">${o.status}</span></div><p>${o.date}<br>${o.items}<br>${o.payment}</p><b>${formatUGX(o.total)}</b><br><button onclick="markDelivered('${o.id}')" style="background:rgb(204,229,255);border:none;padding:7px 12px;border-radius:20px;font-weight:700;margin-top:8px">Mark Delivered</button></div>`).join('');
+}
+function markDelivered(id){ let o=myOrders.find(x=>x.id===id); if(o){ o.status='Delivered'; saveOrders(); renderAdminOrders(); showToast('Marked delivered!'); } }
+function handleImageUpload(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(ev){ document.getElementById('fImage').value=ev.target.result; let p=document.getElementById('fPreview'); p.src=ev.target.result; p.style.display='block'; showToast('Photo uploaded! 📷'); }; r.readAsDataURL(f); }
+function useSampleImage(){ let s=["https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600&q=80","https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600&q=80","https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80","https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=600&q=80"]; let img=s[Math.floor(Math.random()*s.length)]; document.getElementById('fImage').value=img; let p=document.getElementById('fPreview'); p.src=img; p.style.display='block'; }
+function saveProduct(){
+  let name=document.getElementById('fName').value.trim(), price=parseInt(document.getElementById('fPrice').value), oldP=parseInt(document.getElementById('fOld').value)||0, img=document.getElementById('fImage').value.trim()||"https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600&q=80";
+  if(!name||!price){ alert('Please fill Product Name and Price in UGX'); return; }
+  let editId=document.getElementById('editId').value;
+  if(editId){ let p=products.find(x=>x.id==editId); p.name=name; p.cat=document.getElementById('fCat').value; p.price=price; p.old=oldP; p.desc=document.getElementById('fDesc').value; p.img=img; showToast('Product updated! ✅'); }
+  else { products.unshift({id:Date.now(), name, cat:document.getElementById('fCat').value, price, old:oldP, rating:"★★★★★", reviews:"New", img, desc:document.getElementById('fDesc').value}); showToast('Product added! 🎉'); }
+  saveProducts(); renderProducts(); renderAdminList(); updateStats(); resetProductForm(); showAdminTab('list');
+}
+function resetProductForm(){ document.getElementById('editId').value=''; document.getElementById('fName').value=''; document.getElementById('fPrice').value=''; document.getElementById('fOld').value=''; document.getElementById('fDesc').value=''; document.getElementById('fImage').value=''; document.getElementById('fPreview').style.display='none'; document.getElementById('saveProductBtn').textContent='✅ Save Product'; }
+function renderAdminList(){ let q=(document.getElementById('adminSearch')?.value||'').toLowerCase(); let list=products.filter(p=>p.name.toLowerCase().includes(q)); document.getElementById('adminProductList').innerHTML=list.length===0?'<p style="text-align:center;color:rgb(136,136,136);padding:20px">No products found.</p>':list.map(p=>`<div class="admin-product"><img src="${p.img}"><div class="admin-product-info"><b>${p.name}</b><span>${catLabel(p.cat)} • ${formatUGX(p.price)} ${p.old?`• Was ${formatUGX(p.old)}`:''}</span></div><button class="edit-btn" onclick="editProduct(${p.id})">Edit</button><button class="del-btn" onclick="deleteProduct(${p.id})">Delete</button></div>`).join(''); updateStats(); }
+function editProduct(id){ let p=products.find(x=>x.id===id); if(!p) return; document.getElementById('editId').value=p.id; document.getElementById('fName').value=p.name; document.getElementById('fCat').value=p.cat; document.getElementById('fPrice').value=p.price; document.getElementById('fOld').value=p.old||''; document.getElementById('fDesc').value=p.desc||''; document.getElementById('fImage').value=p.img; let pr=document.getElementById('fPreview'); pr.src=p.img; pr.style.display='block'; document.getElementById('saveProductBtn').textContent='💾 Update Product'; showAdminTab('add'); showToast('Editing: '+p.name); }
+function deleteProduct(id){ if(!confirm('Delete this product?')) return; products=products.filter(p=>p.id!==id); cart=cart.filter(c=>c.id!==id); saveProducts(); saveCart(); renderProducts(); renderAdminList(); renderCart(); showToast('Product deleted'); }
+function resetAllProducts(){ if(!confirm('Reset to default products?')) return; products=JSON.parse(JSON.stringify(defaultProducts)); saveProducts(); renderProducts(); renderAdminList(); showToast('Reset done!'); }
+function saveSettings(){ settings.shopName=document.getElementById('sShopName').value.trim()||"Daily Used Products"; settings.whatsapp=document.getElementById('sWhatsApp').value.trim()||"2567194806446"; settings.momo=document.getElementById('sMomo').value.trim()||"0700123456"; settings.momoName=document.getElementById('sMomoName').value.trim()||"Daily Used Products"; settings.freeDelivery=parseInt(document.getElementById('sFreeDelivery').value)||100000; settings.deliveryFee=parseInt(document.getElementById('sDeliveryFee').value)||5000; saveSettingsToStorage(); applySettings(); showToast('Settings saved! ✅'); }
+function showToast(m){ let t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2000); }
+applySettings(); renderProducts(); renderCart(); updateStats();
+</script>
+</body>
+</html>
